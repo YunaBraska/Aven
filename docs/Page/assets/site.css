@@ -41,7 +41,10 @@ main { padding: 54px 0 76px; }
 .button:hover { filter: brightness(0.93); }
 .button.secondary { border-color: #cbd5e1; background: transparent; color: #253247; }
 .hero-art { margin: 0; overflow: hidden; border: 1px solid #d9e1eb; background: #fff; box-shadow: 0 18px 44px rgba(30, 41, 59, 0.12); }
-.hero-art img { display: block; width: 100%; height: auto; padding: 12%; background: linear-gradient(135deg, var(--accent-soft), #fff); }
+.voice-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 26px; background: linear-gradient(135deg, var(--accent-soft), #fff); }
+.voice-flow img { display: block; inline-size: 72px; block-size: 72px; }
+.voice-flow ol { margin: 0; padding-inline-start: 24px; }
+.voice-flow li + li { margin-top: 8px; }
 .hero-art figcaption { padding: 10px 13px; color: #64748b; font-size: 0.84rem; }
 
 .section { padding: 52px 0; border-top: 1px solid #dfe6ef; }

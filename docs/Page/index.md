@@ -9,11 +9,18 @@ description: Speak to the current project without a permanent window, wake word 
     <p class="eyebrow">macOS voice companion</p>
     <h1>Stay with your work. Keep the conversation.</h1>
     <p class="lead">Aven lives in the menu bar. Hold your chosen key, speak, release and continue working while it carries the conversation forward with Codex.</p>
-    <p class="actions"><a class="button" href="install.html">Get Aven</a><a class="button secondary" href="documentation.html">Read the documentation</a></p>
+    <p class="actions"><a class="button" href="install.html">Check availability</a><a class="button secondary" href="documentation.html">Read the documentation</a></p>
   </div>
   <figure class="hero-art">
-    <img src="https://raw.githubusercontent.com/YunaBraska/Aven/main/Resources/AppIcon-1024.png" alt="Aven application icon">
-    <figcaption>Voice input stays intentional. There is no wake word or always-listening microphone.</figcaption>
+    <div class="voice-flow">
+      <img src="https://raw.githubusercontent.com/YunaBraska/Aven/main/Resources/AppIcon-1024.png" alt="" width="96" height="96">
+      <ol aria-label="How push-to-talk works">
+        <li><strong>Hold</strong> your chosen shortcut.</li>
+        <li><strong>Speak</strong> while Aven listens.</li>
+        <li><strong>Release</strong> to transcribe your prompt.</li>
+      </ol>
+    </div>
+    <figcaption>Push-to-talk workflow. No wake word or always-listening microphone.</figcaption>
   </figure>
 </section>
 
