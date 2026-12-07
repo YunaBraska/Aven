@@ -1,15 +1,15 @@
 ---
 layout: default
-title: A quiet voice companion for focused work
-description: Speak to the current project without a permanent window, wake word or always-listening microphone.
+title: A push-to-talk assistant for Mac
+description: Talk through a task, hear the answer and follow up without switching apps.
 ---
 
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">macOS voice companion</p>
-    <h1>Stay with your work. Keep the conversation.</h1>
-    <p class="lead">Aven lives in the menu bar. Hold your chosen key, speak, release and continue working while it carries the conversation forward with Codex.</p>
-    <p class="actions"><a class="button" href="install.html">Check availability</a><a class="button secondary" href="documentation.html">Read the documentation</a></p>
+    <p class="eyebrow">Personal macOS project</p>
+    <h1>Talk to your Mac without switching apps.</h1>
+    <p class="lead">Hold a key to ask a question or talk through a task. Aven reads the answer aloud and keeps the conversation going from the menu bar.</p>
+    <p class="actions"><a class="button" href="documentation.html">See how it works</a><a class="button secondary" href="https://github.com/YunaBraska/Aven/issues">Share your interest on GitHub</a></p>
   </div>
   <figure class="hero-art">
     <div class="voice-flow">
@@ -35,13 +35,13 @@ description: Speak to the current project without a permanent window, wake word 
 </section>
 
 <section class="section">
-  <h2>Built for deliberate access.</h2>
-  <p class="section-intro">Aven keeps credentials in its own Keychain service, asks before sending a conversation through the installed Codex client and does not add its own telemetry.</p>
+  <h2>What happens to your input</h2>
+  <p class="section-intro">Aven uses macOS speech recognition for voice prompts and asks before forwarding a conversation to the assistant. The privacy notes explain what the public build sends and what it keeps locally.</p>
   <p class="actions"><a class="button secondary" href="privacy.html">Read the privacy details</a></p>
 </section>
 
 <section class="section">
   <h2>Availability</h2>
-  <p class="section-intro">Aven supports macOS 14 and later. It is still under active development, so there is no supported public download yet.</p>
-  <div class="callout"><p>When the signed release channel is ready, this page will describe the supported installation path.</p></div>
+  <p class="section-intro">Aven is a personal project, not a production-ready or supported app. The source is public and the current build targets macOS 14 and later.</p>
+  <p class="actions"><a class="button secondary" href="install.html">See the local build requirements</a></p>
 </section>
