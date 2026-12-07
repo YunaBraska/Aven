@@ -19,6 +19,6 @@ concurrency:
 
 jobs:
   snapshot:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@a82a11748741ed00274ecda9f9063e071bf3914f
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@5ab76d719678fe712530c7bf1a31fdf14d468121
     with:
       ref: ${{ github.sha }}
