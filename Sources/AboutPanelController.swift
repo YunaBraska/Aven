@@ -97,7 +97,8 @@ final class AboutPanelController: NSWindowController {
     let supportTitle = label("Support & project", size: 13, weight: .semibold, color: .labelColor)
     let sponsor = linkButton("GitHub Sponsors", url: "https://github.com/sponsors/YunaBraska")
     let repository = linkButton("Aven on GitHub", url: "https://github.com/YunaBraska/Aven")
-    let buttons = NSStackView(views: [sponsor, repository])
+    let installation = linkButton("Installation options", url: "https://yunabraska.github.io/Aven/install.html")
+    let buttons = NSStackView(views: [installation, sponsor, repository])
     buttons.orientation = .horizontal
     buttons.alignment = .centerY
     buttons.spacing = 8
