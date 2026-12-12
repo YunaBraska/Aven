@@ -1,18 +1,20 @@
 # Aven
 
 [![CI](https://github.com/YunaBraska/Aven/actions/workflows/build-merge.yml/badge.svg)](https://github.com/YunaBraska/Aven/actions/workflows/build-merge.yml)
-[![Release](https://img.shields.io/github/v/release/YunaBraska/Aven)](https://github.com/YunaBraska/Aven/releases)
 [![License](https://img.shields.io/github/license/YunaBraska/Aven)](LICENSE)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black)](https://support.apple.com/macos)
 
-Aven is a quiet macOS menu-bar companion for spoken work with Codex. Hold one key, speak, release
-it, and hear the answer. There is no permanent window, wake word, or always-listening microphone.
+Aven is a personal push-to-talk assistant for Mac. Hold a key, speak, release it and hear the
+answer without switching apps. There is no permanent window, wake word, or always-listening
+microphone.
 
 **[Product site and user documentation](https://yunabraska.github.io/Aven/)**
 
-Aven is more than dictation into a chat. It keeps a continuing conversation, understands the active
-project, remembers useful decisions and preferences, can work with local files, and turns Codex's
-progress into short spoken updates while you remain in the application you were already using.
+It keeps an ongoing project conversation, remembers useful decisions and preferences, can work with
+local files, and reads progress updates aloud.
+
+Aven is not production-ready and has no supported public download. If it sounds useful, you can
+[share your interest on GitHub](https://github.com/YunaBraska/Aven/issues).
 
 ## Everyday use
 
@@ -92,8 +94,8 @@ credentials, or old Codex history.
 
 ## Skills
 
-Aven ships its skills inside the app, so a new user receives the same useful starting set. Skills
-load only when their description matches the task. They cover:
+Aven bundles its skills with the app. Skills load only when their description matches the task.
+They cover:
 
 - memory curation, safe credentials, repeatable task recipes, review, and editable diagrams;
 - Playwright-compatible browser testing through observable user behavior;
@@ -164,10 +166,7 @@ blocks only the credential-dependent operation. Browser sessions expire.
 Updates reuse the same vault and data locations. `Delete Assistant Data…` requires confirmation and
 removes Aven's Keychain items, local workspace, stored task ownership, and preferences together.
 
-## Install
-
-Download the latest ZIP or DMG from [GitHub Releases](https://github.com/YunaBraska/Aven/releases),
-then place `Aven.app` in `/Applications`.
+## Install from source
 
 To build, install, and launch the current source checkout, run:
 
@@ -178,8 +177,9 @@ To build, install, and launch the current source checkout, run:
 The installer verifies the complete bundle before replacing an existing installation. It launches
 only `/Applications/Aven.app`; build output is never launched in place.
 
-Aven requires macOS and an authenticated Codex CLI. If Homebrew exists, Aven installs the latest
-Codex Cask when missing and checks weekly while idle. It does not install Homebrew, use `sudo`, pin
+The current build requires macOS and an authenticated Codex CLI for conversations. If Homebrew
+exists, Aven installs the latest Codex Cask when missing and checks weekly while idle.
+It does not install Homebrew, use `sudo`, pin
 or roll back Codex, or update unrelated packages. A missing Developer ID signature is a warning,
 not a blocker. Login remains an explicit `codex login` action because it can select an account and
 open a browser.

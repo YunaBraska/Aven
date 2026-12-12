@@ -1,28 +1,21 @@
 ---
 layout: default
-title: Install
-description: Availability and requirements for the Aven macOS app.
+title: Availability
+description: Project status and local build requirements for Aven.
 ---
 
 <section class="page-heading">
-  <p class="eyebrow">Install Aven</p>
-  <h1>Release channel in preparation.</h1>
-  <p>Aven is under active development. A signed public macOS download is not available yet.</p>
+  <p class="eyebrow">Availability</p>
+  <h1>Aven is a personal project.</h1>
+  <p>It is not production-ready and there is no supported public download.</p>
 </section>
 
 <section class="install-step">
   <h2>Requirements</h2>
-  <p>Aven supports macOS 14 or later and uses an authenticated local Codex CLI for conversations.</p>
+  <p>The current build targets macOS 14 or later. Conversations in this build require an authenticated Codex CLI.</p>
 </section>
 
 <section class="install-step">
   <h2>Build from source</h2>
-  <p>Until a public release exists, developers can build and test the project locally.</p>
-
-```sh
-swift build
-swift test
-```
+  <p>See the <a href="https://github.com/YunaBraska/Aven#development">repository instructions</a> for building and testing a local checkout.</p>
 </section>
-
-<div class="callout"><p>Do not install unverified archives that claim to be Aven releases. The supported download path will be published here.</p></div>
