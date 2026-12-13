@@ -292,7 +292,7 @@ private final class LiveMeetingTranscriber {
     self.request = request
     task = recognizer.recognitionTask(with: request) { [weak self] result, error in
       guard let self else { return }
-      self.queue.async {
+      self.queue.async { [self] in
         guard self.generation == currentGeneration,
           self.active || self.stoppingCompletion != nil
         else { return }
