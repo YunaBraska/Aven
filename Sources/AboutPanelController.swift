@@ -11,7 +11,7 @@ final class AboutPanelController: NSWindowController {
 
   convenience init() {
     let window = NSWindow(
-      contentRect: NSRect(x: 0, y: 0, width: 460, height: 420),
+      contentRect: NSRect(x: 0, y: 0, width: 460, height: 480),
       styleMask: [.titled, .closable],
       backing: .buffered,
       defer: false
@@ -41,7 +41,7 @@ final class AboutPanelController: NSWindowController {
 
     let name = label("Aven", size: 26, weight: .semibold, color: .labelColor)
     let tagline = label(
-      "A quiet voice companion for focused work.",
+      "Personal preview · Voice assistant for Mac",
       size: 13,
       weight: .regular,
       color: .secondaryLabelColor
@@ -95,12 +95,19 @@ final class AboutPanelController: NSWindowController {
     messageBox.translatesAutoresizingMaskIntoConstraints = false
 
     let supportTitle = label("Support & project", size: 13, weight: .semibold, color: .labelColor)
-    let sponsor = linkButton("GitHub Sponsors", url: "https://github.com/sponsors/YunaBraska")
-    let repository = linkButton("Aven on GitHub", url: "https://github.com/YunaBraska/Aven")
     let installation = linkButton("Installation options", url: "https://yunabraska.github.io/Aven/install.html")
-    let buttons = NSStackView(views: [installation, sponsor, repository])
-    buttons.orientation = .horizontal
-    buttons.alignment = .centerY
+    let privacy = linkButton("Privacy policy", url: "https://yunabraska.github.io/Aven/privacy.html")
+    let repository = linkButton("GitHub", url: "https://github.com/YunaBraska/Aven")
+    let issue = linkButton("Report an issue", url: "https://github.com/YunaBraska/Aven/issues/new")
+    let license = linkButton("MIT License", url: "https://github.com/YunaBraska/Aven/blob/main/LICENSE")
+    let sponsor = linkButton("GitHub Sponsors", url: "https://github.com/sponsors/YunaBraska")
+    let buttons = NSStackView(views: [
+      NSStackView(views: [installation, privacy]),
+      NSStackView(views: [repository, issue]),
+      NSStackView(views: [license, sponsor]),
+    ])
+    buttons.orientation = .vertical
+    buttons.alignment = .leading
     buttons.spacing = 8
     buttons.translatesAutoresizingMaskIntoConstraints = false
 
@@ -127,6 +134,7 @@ final class AboutPanelController: NSWindowController {
       buttons.topAnchor.constraint(equalTo: supportTitle.bottomAnchor, constant: 10),
       buttons.leadingAnchor.constraint(equalTo: messageBox.leadingAnchor),
       buttons.trailingAnchor.constraint(lessThanOrEqualTo: messageBox.trailingAnchor),
+      author.topAnchor.constraint(greaterThanOrEqualTo: buttons.bottomAnchor, constant: 12),
       author.leadingAnchor.constraint(equalTo: messageBox.leadingAnchor),
       author.bottomAnchor.constraint(equalTo: root.bottomAnchor, constant: -24),
     ])
