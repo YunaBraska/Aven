@@ -1,4 +1,3 @@
-# yuna-release: true
 name: 🏷️ CD · Release
 
 on:
@@ -16,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_release.yml@5ab76d719678fe712530c7bf1a31fdf14d468121
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_release.yml@629b0133e7ea61a0cbb1d33b44cfb5ac0f36eecf
     with:
       force: ${{ inputs.force }}
     secrets: inherit

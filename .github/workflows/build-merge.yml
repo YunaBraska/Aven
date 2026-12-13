@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths-ignore:
+      - README.md
       - docs/Page/**
       - .github/workflows/product-pages.yml
   workflow_dispatch:
@@ -19,6 +20,6 @@ concurrency:
 
 jobs:
   snapshot:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@5ab76d719678fe712530c7bf1a31fdf14d468121
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@629b0133e7ea61a0cbb1d33b44cfb5ac0f36eecf
     with:
       ref: ${{ github.sha }}
