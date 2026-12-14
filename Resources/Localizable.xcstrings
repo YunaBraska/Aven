@@ -1632,7 +1632,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meeting-Start abbrechen"
+            "value": "Start der Besprechung abbrechen"
           }
         },
         "ja": {
@@ -1762,7 +1762,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meetingstart abbrechen"
+            "value": "Start der Besprechung abbrechen"
           }
         },
         "ja": {
@@ -2152,7 +2152,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verdichten …"
+            "value": "Kontext wird gekürzt …"
           }
         },
         "ja": {
@@ -2282,7 +2282,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bestätigen Sie das Löschen von Assistenzdaten"
+            "value": "Löschen der Assistentendaten bestätigen"
           }
         },
         "ja": {
@@ -2542,7 +2542,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrollieren Sie Zuhören, Arbeit, Sprache, Meetingaufzeichnung, Fortschritt, Chat, Ergebnisse, Nutzung oder Konversationskontext."
+            "value": "Steuere Zuhören, Aufgaben, Sprachausgabe, Besprechungsaufzeichnung, Fortschritt, Chat, Ergebnisse, Nutzung und Gesprächskontext."
           }
         },
         "ja": {
@@ -2932,7 +2932,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assistenzdaten löschen…"
+            "value": "Daten des Assistenten löschen …"
           }
         },
         "ja": {
@@ -3582,7 +3582,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bezugsquellen"
+            "value": "Installationsoptionen"
           }
         },
         "ja": {
@@ -4232,7 +4232,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich höre zu…"
+            "value": "Aven hört zu …"
           }
         },
         "ja": {
@@ -4622,7 +4622,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit Sorgfalt von Yuna Morgenstern hergestellt."
+            "value": "Mit Sorgfalt entwickelt von Yuna Morgenstern."
           }
         },
         "ja": {
@@ -4752,7 +4752,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meldung"
+            "value": "Nachricht"
           }
         },
         "ja": {
@@ -6962,7 +6962,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pause oder Fortsetzen"
+            "value": "Pausieren oder fortsetzen"
           }
         },
         "ja": {
@@ -7222,7 +7222,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pause"
+            "value": "Pausiert"
           }
         },
         "ja": {
@@ -7742,7 +7742,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leise im Leerlauf. Nützlich beim Beschwören. Eine seltene Software-Errungenschaft."
+            "value": "Leise im Hintergrund. Da, wenn du Hilfe brauchst. Bei Software keine Selbstverständlichkeit."
           }
         },
         "ja": {
@@ -8652,7 +8652,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Meeting aufzeichnen?"
+            "value": "Diese Besprechung aufzeichnen?"
           }
         },
         "ja": {
@@ -9432,7 +9432,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zurücksetzen —"
+            "value": "Zurücksetzungen: keine Angabe"
           }
         },
         "ja": {
@@ -9952,7 +9952,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auswahl erfolgt…"
+            "value": "Auswahl läuft …"
           }
         },
         "ja": {
@@ -11902,7 +11902,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprechen Sie mit…"
+            "value": "Aven spricht …"
           }
         },
         "ja": {
@@ -12032,7 +12032,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meetingaufzeichnung starten"
+            "value": "Aufzeichnung starten"
           }
         },
         "ja": {
@@ -12292,7 +12292,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meeting wird gestartet…"
+            "value": "Besprechung wird gestartet …"
           }
         },
         "ja": {
@@ -12422,7 +12422,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Startet eine Anforderung, fügt dem Start einen Kontext hinzu oder steuert die aktive Aven-Aufgabe."
+            "value": "Startet eine Anfrage, ergänzt beim Start den Kontext oder gibt der laufenden Aufgabe eine neue Richtung."
           }
         },
         "ja": {
@@ -12552,7 +12552,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lenkung (%@)"
+            "value": "Anweisung geben (%@)"
           }
         },
         "ja": {
@@ -12682,7 +12682,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird gesteuert…"
+            "value": "Anweisung wird übermittelt …"
           }
         },
         "ja": {
@@ -13332,7 +13332,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beenden der Besprechungsaufzeichnung"
+            "value": "Aufzeichnung beenden"
           }
         },
         "ja": {
@@ -13462,7 +13462,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hör auf zuzuhören"
+            "value": "Zuhören beenden"
           }
         },
         "ja": {
@@ -13592,7 +13592,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beenden der Besprechungsaufzeichnung"
+            "value": "Aufzeichnung beenden"
           }
         },
         "ja": {
@@ -13722,7 +13722,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Besprechung wird gestoppt…"
+            "value": "Besprechung wird beendet …"
           }
         },
         "ja": {
@@ -13852,7 +13852,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beenden der Besprechungsaufzeichnung"
+            "value": "Aufzeichnung wird beendet …"
           }
         },
         "ja": {
@@ -14502,7 +14502,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denken Sie nach…"
+            "value": "Aven denkt nach …"
           }
         },
         "ja": {
@@ -14632,7 +14632,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zeitmessung · Zuletzt"
+            "value": "Dauer · Letzte Anfrage"
           }
         },
         "ja": {
@@ -14762,7 +14762,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich bin ein..."
+            "value": "Sprache wird in Text umgewandelt …"
           }
         },
         "ja": {
@@ -15152,7 +15152,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualisierung von Codex…"
+            "value": "Codex wird aktualisiert …"
           }
         },
         "ja": {
@@ -15802,7 +15802,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warnhinweise"
+            "value": "Warnungen"
           }
         },
         "ja": {
@@ -15932,7 +15932,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warnhinweise · %lld"
+            "value": "Warnungen · %lld"
           }
         },
         "ja": {
@@ -16322,7 +16322,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arbeiter 0"
+            "value": "Arbeitsprozesse: 0"
           }
         },
         "ja": {
@@ -16582,7 +16582,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spielen"
+            "value": "Wiedergabe"
           }
         },
         "ja": {
