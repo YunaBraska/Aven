@@ -20,6 +20,7 @@
 		3BFD8A37B42DD1BA26FFD808 /* SpeechController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDBC7CF24F8C3EF6B0ACC001 /* SpeechController.swift */; };
 		46ED824DF46908177D6F84D1 /* ProjectContextStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED8AEA77C72745B53960CA7D /* ProjectContextStore.swift */; };
 		5EC0972A565F04FA414934B4 /* AssistantTemplate in Resources */ = {isa = PBXBuildFile; fileRef = 3AA38476E8C6DD2070C7E5A2 /* AssistantTemplate */; };
+		EA1CBDEB8404DD923F61B98C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C8F6A4D7B3E102C45D0906AA /* Localizable.xcstrings */; };
 		620461484E576334BB50B78C /* ConversationInputJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6E0889E3E2D7282FF08A096 /* ConversationInputJournal.swift */; };
 		6AB7DC031E79A53A544EF3CF /* AvenMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4653C3F19D784967B4ACD2 /* AvenMain.swift */; };
 		6F1AD382B37FF6643B7EB12F /* AssistantControlCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32E9F397409C4324386AFDC /* AssistantControlCommand.swift */; };
@@ -74,6 +75,7 @@
 		38AD6CF7C088B8D56C5FB06C /* AIForwardingConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIForwardingConsent.swift; sourceTree = "<group>"; };
 		3946C6C050426C6052721180 /* ScreenContextPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenContextPolicy.swift; sourceTree = "<group>"; };
 		3AA38476E8C6DD2070C7E5A2 /* AssistantTemplate */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AssistantTemplate; path = Resources/AssistantTemplate; sourceTree = SOURCE_ROOT; };
+		C8F6A4D7B3E102C45D0906AA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = Resources/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
 		3D8DCC0ECA53A2079BFE25EA /* RecipeMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeMaintenance.swift; sourceTree = "<group>"; };
 		4451BDE6054D133C21BA233B /* SingleInstanceLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleInstanceLock.swift; sourceTree = "<group>"; };
 		44C8FCE332127221C277A3D3 /* StatusFileDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusFileDrop.swift; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 			isa = PBXGroup;
 			children = (
 				3AA38476E8C6DD2070C7E5A2 /* AssistantTemplate */,
+				C8F6A4D7B3E102C45D0906AA /* Localizable.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -240,6 +243,26 @@
 			knownRegions = (
 				Base,
 				en,
+				ar,
+				bn,
+				de,
+				es,
+				fr,
+				ha,
+				hi,
+				id,
+				ja,
+				mr,
+				pcm,
+				pt,
+				ru,
+				sv,
+				sw,
+				te,
+				tr,
+				ur,
+				vi,
+				"zh-Hans",
 			);
 			mainGroup = 17B0CBDA041D8A18B581BDFB;
 			minimizedProjectReferenceProxies = 1;
@@ -259,6 +282,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5EC0972A565F04FA414934B4 /* AssistantTemplate in Resources */,
+				EA1CBDEB8404DD923F61B98C /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

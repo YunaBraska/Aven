@@ -17,21 +17,21 @@ enum AssistantState: Equatable {
     case .idle:
       "Aven"
     case .listening:
-      "Listening…"
+      String(localized: "Listening…")
     case .transcribing:
-      "Transcribing…"
+      String(localized: "Transcribing…")
     case .routing:
-      "Selecting…"
+      String(localized: "Selecting…")
     case .thinking:
-      "Thinking…"
+      String(localized: "Thinking…")
     case .working(let message):
       message
     case .compacting:
-      "Compacting…"
+      String(localized: "Compacting…")
     case .speaking:
-      "Speaking…"
+      String(localized: "Speaking…")
     case .paused:
-      "Paused"
+      String(localized: "Paused")
     case .failed(let message):
       message
     }

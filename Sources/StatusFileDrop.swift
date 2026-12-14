@@ -133,7 +133,7 @@ final class StatusFileDropController: NSObject, NSDraggingDestination {
     image.frame = NSRect(x: 14, y: 17, width: 20, height: 20)
     background.addSubview(image)
 
-    let label = NSTextField(labelWithString: "Drop here")
+    let label = NSTextField(labelWithString: String(localized: "Drop here"))
     label.font = .systemFont(ofSize: 13, weight: .medium)
     label.textColor = .labelColor
     label.frame = NSRect(x: 44, y: 18, width: 162, height: 18)

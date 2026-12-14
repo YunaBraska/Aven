@@ -4,9 +4,9 @@ import AppKit
 enum ShortcutRecorder {
   static func recordTalkKey() -> AssistantShortcutPreset? {
     let alert = NSAlert()
-    alert.messageText = "Record Talk Key"
-    alert.informativeText = "Hold one modifier key. Press Cancel to keep the current shortcut."
-    alert.addButton(withTitle: "Cancel")
+    alert.messageText = String(localized: "Record Talk Key")
+    alert.informativeText = String(localized: "Hold one modifier key. Press Cancel to keep the current shortcut.")
+    alert.addButton(withTitle: String(localized: "Cancel"))
 
     var recorded: AssistantShortcutPreset?
     var globalMonitor: Any?

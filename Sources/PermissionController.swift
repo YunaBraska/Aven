@@ -17,15 +17,15 @@ enum AssistantCapability: String, CaseIterable {
 
   var title: String {
     switch self {
-    case .aiForwarding: "Send to OpenAI"
-    case .microphone: "Microphone"
-    case .speechRecognition: "Transcription"
-    case .inputMonitoring: "Fn Key"
-    case .accessibility: "Selected Text"
-    case .screenCapture: "Screen"
-    case .clipboard: "Clipboard"
-    case .calendar: "Calendar"
-    case .webSearch: "Web Search"
+    case .aiForwarding: String(localized: "Send to OpenAI")
+    case .microphone: String(localized: "Microphone")
+    case .speechRecognition: String(localized: "Transcription")
+    case .inputMonitoring: String(localized: "Fn Key")
+    case .accessibility: String(localized: "Selected Text")
+    case .screenCapture: String(localized: "Screen")
+    case .clipboard: String(localized: "Clipboard")
+    case .calendar: String(localized: "Calendar")
+    case .webSearch: String(localized: "Web Search")
     }
   }
 
@@ -97,11 +97,11 @@ struct CapabilitySnapshot: Equatable {
 
   var menuTitle: String {
     let suffix = switch (enabled, authorization) {
-    case (false, _): "Off"
-    case (true, .available): "On"
-    case (true, .notDetermined): "Allow…"
-    case (true, .denied): "Settings…"
-    case (true, .unavailable): "Unavailable"
+    case (false, _): String(localized: "Off")
+    case (true, .available): String(localized: "On")
+    case (true, .notDetermined): String(localized: "Allow…")
+    case (true, .denied): String(localized: "Settings…")
+    case (true, .unavailable): String(localized: "Unavailable")
     }
     return "\(capability.title): \(suffix)"
   }
