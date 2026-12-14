@@ -23,7 +23,7 @@ final class MenuTextInputView: NSView, NSTextFieldDelegate {
     textField.placeholderString = String(localized: "Message Aven")
     textField.font = .systemFont(ofSize: NSFont.systemFontSize)
     textField.delegate = self
-    textField.setAccessibilityLabel("Message Aven")
+    textField.setAccessibilityLabel(textField.placeholderString)
     addSubview(textField)
   }
 
