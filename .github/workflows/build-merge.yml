@@ -1,22 +1,24 @@
-name: 🧩 CI · Merge
+name: "🔄 CD · Snapshot"
 
 on:
   push:
     branches:
       - main
+    paths-ignore:
+      - README.md
+      - docs/Page/**
+      - .github/workflows/product-pages.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: aven-merge-${{ github.ref }}
-  cancel-in-progress: true
+  group: aven-merge-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
-  build:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_build_common.yml@0efa5d3b275e474e54af0ced8ba1a771f6b9df7c
+  snapshot:
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@398f8098808ee024f7b727d052ce1e60d09a6677
     with:
       ref: ${{ github.sha }}
-      dry_run: true
-      upload_artifact: true
-    secrets: inherit

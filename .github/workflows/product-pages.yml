@@ -1,0 +1,27 @@
+name: "📖 CD · Product Pages"
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - docs/Page/**
+      - .github/workflows/product-pages.yml
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - docs/Page/**
+      - .github/workflows/product-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_product_pages.yml@398f8098808ee024f7b727d052ce1e60d09a6677
+    with:
+      publish: ${{ github.event_name != 'pull_request' }}
