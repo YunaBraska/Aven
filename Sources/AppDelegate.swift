@@ -218,7 +218,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     statusMenuItem.isEnabled = false
     statusMenuItem.isHidden = !state.showsStatusInMenu
     menu.addItem(statusMenuItem)
-    backgroundStatusMenuItem = NSMenuItem(title: "Compacting…", action: nil, keyEquivalent: "")
+    backgroundStatusMenuItem = NSMenuItem(title: String(localized: "Compacting…"), action: nil, keyEquivalent: "")
     backgroundStatusMenuItem.isEnabled = false
     backgroundStatusMenuItem.isHidden = true
     backgroundStatusMenuItem.image = NSImage(
@@ -226,7 +226,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       accessibilityDescription: "Background work"
     )
     menu.addItem(backgroundStatusMenuItem)
-    warningsMenuItem = NSMenuItem(title: "Warnings", action: nil, keyEquivalent: "")
+    warningsMenuItem = NSMenuItem(title: String(localized: "Warnings"), action: nil, keyEquivalent: "")
     warningsMenuItem.isEnabled = false
     warningsMenuItem.image = NSImage(
       systemSymbolName: "exclamationmark.triangle",
@@ -239,51 +239,51 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.addItem(statusSeparatorItem)
 
     listenMenuItem = NSMenuItem(
-      title: "Listen (Fn)",
+      title: String(localized: "Listen (Fn)"),
       action: #selector(performPrimaryAction),
       keyEquivalent: ""
     )
     listenMenuItem.target = self
-    listenMenuItem.image = menuSymbol("mic", description: "Listen")
+    listenMenuItem.image = menuSymbol("mic", description: String(localized: "Listen"))
     menu.addItem(listenMenuItem)
 
     repeatMenuItem = NSMenuItem(
-      title: "Repeat (Fn+R)",
+      title: String(localized: "Repeat (Fn+R)"),
       action: #selector(repeatLastAnswer),
       keyEquivalent: ""
     )
     repeatMenuItem.target = self
-    repeatMenuItem.image = menuSymbol("arrow.counterclockwise", description: "Repeat answer")
+    repeatMenuItem.image = menuSymbol("arrow.counterclockwise", description: String(localized: "Repeat answer"))
     repeatMenuItem.isEnabled = false
     menu.addItem(repeatMenuItem)
 
     pauseMenuItem = NSMenuItem(
-      title: "Pause (Fn+P)",
+      title: String(localized: "Pause (Fn+P)"),
       action: #selector(toggleSpeechPause),
       keyEquivalent: ""
     )
     pauseMenuItem.target = self
-    pauseMenuItem.image = menuSymbol("pause", description: "Pause speech")
+    pauseMenuItem.image = menuSymbol("pause", description: String(localized: "Pause speech"))
     pauseMenuItem.isEnabled = false
     menu.addItem(pauseMenuItem)
 
     stopMenuItem = NSMenuItem(
-      title: "Stop (Fn+Esc)",
+      title: String(localized: "Stop (Fn+Esc)"),
       action: #selector(cancelCurrentWork),
       keyEquivalent: ""
     )
     stopMenuItem.target = self
-    stopMenuItem.image = menuSymbol("stop.fill", description: "Stop")
+    stopMenuItem.image = menuSymbol("stop.fill", description: String(localized: "Stop"))
     stopMenuItem.isEnabled = false
     menu.addItem(stopMenuItem)
 
     meetingMenuItem = NSMenuItem(
-      title: "Record Meeting…",
+      title: String(localized: "Record Meeting…"),
       action: #selector(toggleMeetingRecording),
       keyEquivalent: ""
     )
     meetingMenuItem.target = self
-    meetingMenuItem.image = menuSymbol("record.circle", description: "Record meeting")
+    meetingMenuItem.image = menuSymbol("record.circle", description: String(localized: "Record meeting"))
     menu.addItem(meetingMenuItem)
 
     let textInputItem = NSMenuItem()
@@ -297,11 +297,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.addItem(.separator())
     addMetrics(to: menu)
 
-    let options = NSMenuItem(title: "Options", action: nil, keyEquivalent: "")
-    options.image = menuSymbol("gearshape", description: "Options")
+    let options = NSMenuItem(title: String(localized: "Options"), action: nil, keyEquivalent: "")
+    options.image = menuSymbol("gearshape", description: String(localized: "Options"))
     let optionsMenu = NSMenu()
     voiceSettingsMenuItem = NSMenuItem(
-      title: "Voice · \(SystemSpeechLanguage.menuLabel)",
+      title: String(localized: "Voice · \(SystemSpeechLanguage.menuLabel)"),
       action: #selector(openSpeechSettings),
       keyEquivalent: ""
     )
@@ -309,7 +309,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     optionsMenu.addItem(voiceSettingsMenuItem)
     optionsMenu.addItem(.separator())
     spokenThinkingMenuItem = NSMenuItem(
-      title: "Speak Progress",
+      title: String(localized: "Speak Progress"),
       action: #selector(toggleSpokenThinkingStatus),
       keyEquivalent: ""
     )
@@ -318,19 +318,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     optionsMenu.addItem(spokenThinkingMenuItem)
 
     launchAtLoginMenuItem = NSMenuItem(
-      title: "Launch at Login",
+      title: String(localized: "Launch at Login"),
       action: #selector(toggleLaunchAtLogin),
       keyEquivalent: ""
     )
     launchAtLoginMenuItem.target = self
     launchAtLoginMenuItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
     optionsMenu.addItem(launchAtLoginMenuItem)
-    let shortcuts = NSMenuItem(title: "Shortcuts", action: nil, keyEquivalent: "")
+    let shortcuts = NSMenuItem(title: String(localized: "Shortcuts"), action: nil, keyEquivalent: "")
     shortcuts.submenu = shortcutMenu()
     optionsMenu.addItem(shortcuts)
     optionsMenu.addItem(.separator())
     let clearContext = NSMenuItem(
-      title: "Clear Context",
+      title: String(localized: "Clear Context"),
       action: #selector(clearContext),
       keyEquivalent: ""
     )
@@ -338,7 +338,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     optionsMenu.addItem(clearContext)
     optionsMenu.addItem(.separator())
     deleteDataMenuItem = NSMenuItem(
-      title: "Delete Assistant Data…",
+      title: String(localized: "Delete Assistant Data…"),
       action: #selector(deleteAllData),
       keyEquivalent: ""
     )
@@ -347,22 +347,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     options.submenu = optionsMenu
     menu.addItem(options)
 
-    let access = NSMenuItem(title: "Access", action: nil, keyEquivalent: "")
-    access.image = menuSymbol("lock.shield", description: "Access")
+    let access = NSMenuItem(title: String(localized: "Access"), action: nil, keyEquivalent: "")
+    access.image = menuSymbol("lock.shield", description: String(localized: "Access"))
     access.submenu = accessMenu()
     menu.addItem(access)
-    let permissions = NSMenuItem(title: "Permissions", action: nil, keyEquivalent: "")
-    permissions.image = menuSymbol("checkmark.shield", description: "Permissions")
+    let permissions = NSMenuItem(title: String(localized: "Permissions"), action: nil, keyEquivalent: "")
+    permissions.image = menuSymbol("checkmark.shield", description: String(localized: "Permissions"))
     permissions.submenu = permissionMenu()
     menu.addItem(permissions)
     menu.addItem(.separator())
 
-    let about = NSMenuItem(title: "About Aven", action: #selector(showAbout), keyEquivalent: "")
+    let about = NSMenuItem(title: String(localized: "About Aven"), action: #selector(showAbout), keyEquivalent: "")
     about.target = self
-    about.image = menuSymbol("info.circle", description: "About Aven")
+    about.image = menuSymbol("info.circle", description: String(localized: "About Aven"))
     menu.addItem(about)
 
-    let quit = NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q")
+    let quit = NSMenuItem(title: String(localized: "Quit"), action: #selector(quit), keyEquivalent: "q")
     quit.target = self
     menu.addItem(quit)
     return menu
@@ -370,31 +370,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func addMetrics(to menu: NSMenu) {
     openChatMenuItem = NSMenuItem(
-      title: "Open Chat",
+      title: String(localized: "Open Chat"),
       action: #selector(openChat),
       keyEquivalent: ""
     )
     openChatMenuItem.target = self
-    openChatMenuItem.image = menuSymbol("bubble.left.and.bubble.right", description: "Open chat")
+    openChatMenuItem.image = menuSymbol("bubble.left.and.bubble.right", description: String(localized: "Open chat"))
     openChatMenuItem.isEnabled = codexClient.threadID != nil
     menu.addItem(openChatMenuItem)
     resultMenuItem = NSMenuItem(
-      title: "Show Result",
+      title: String(localized: "Show Result"),
       action: #selector(showLastResult),
       keyEquivalent: ""
     )
     resultMenuItem.target = self
-    resultMenuItem.image = menuSymbol("doc", description: "Show result")
+    resultMenuItem.image = menuSymbol("doc", description: String(localized: "Show result"))
     resultMenuItem.isEnabled = false
     menu.addItem(resultMenuItem)
-    sourcesMenuItem = NSMenuItem(title: "Sources (0)", action: nil, keyEquivalent: "")
-    sourcesMenuItem.image = menuSymbol("link", description: "Recent sources")
+    sourcesMenuItem = NSMenuItem(title: String(localized: "Sources (0)"), action: nil, keyEquivalent: "")
+    sourcesMenuItem.image = menuSymbol("link", description: String(localized: "Recent sources"))
     sourcesMenuItem.submenu = NSMenu()
     menu.addItem(sourcesMenuItem)
     menu.addItem(.separator())
 
     contextMetricItem = metricItem(title: metrics.contextLabel, action: #selector(showContext))
-    workersMetricItem = NSMenuItem(title: "Workers 0", action: nil, keyEquivalent: "")
+    workersMetricItem = NSMenuItem(title: String(localized: "Workers 0"), action: nil, keyEquivalent: "")
     workersMetricItem.isEnabled = false
     agentsMetricItem = metricItem(title: metrics.agentsLabel, action: #selector(showAgents))
     diffMetricItem = NSMenuItem(title: CodexDiffSummary.empty.menuLabel, action: nil, keyEquivalent: "")
@@ -412,14 +412,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     )
     weeklyUsageItem.target = self
     menu.addItem(weeklyUsageItem)
-    resetCreditsItem = NSMenuItem(title: "Resets —", action: nil, keyEquivalent: "")
+    resetCreditsItem = NSMenuItem(title: String(localized: "Resets —"), action: nil, keyEquivalent: "")
     resetCreditsItem.isEnabled = false
     menu.addItem(resetCreditsItem)
 
-    let more = NSMenuItem(title: "More…", action: nil, keyEquivalent: "")
-    more.image = menuSymbol("ellipsis.circle", description: "More information")
+    let more = NSMenuItem(title: String(localized: "More…"), action: nil, keyEquivalent: "")
+    more.image = menuSymbol("ellipsis.circle", description: String(localized: "More information"))
     let moreMenu = NSMenu()
-    let timing = NSMenuItem(title: "Timing · Last", action: nil, keyEquivalent: "")
+    let timing = NSMenuItem(title: String(localized: "Timing · Last"), action: nil, keyEquivalent: "")
     timing.isEnabled = false
     moreMenu.addItem(timing)
     for stage in PipelineStage.allCases {
@@ -469,7 +469,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.removeAllItems()
     shortcutMenuItems.removeAll()
     let current = NSMenuItem(
-      title: "Talk Key · \(shortcutStore.selectedPreset.displayName)",
+      title: String(localized: "Talk Key · \(shortcutStore.selectedPreset.displayName)"),
       action: nil,
       keyEquivalent: ""
     )
@@ -490,7 +490,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     menu.addItem(.separator())
     let record = NSMenuItem(
-      title: "Record Talk Key…",
+      title: String(localized: "Record Talk Key…"),
       action: #selector(recordShortcut),
       keyEquivalent: ""
     )
@@ -577,9 +577,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private func updateShortcutLabels() {
     let hold = shortcutStore.selectedPreset.displayName
     listenMenuItem?.title = state == .listening ? "Stop (\(hold))" : "Listen (\(hold))"
-    repeatMenuItem?.title = "Repeat (\(hold)+R)"
-    pauseMenuItem?.title = "Pause (\(hold)+P)"
-    stopMenuItem?.title = "Stop (\(hold)+Esc)"
+    repeatMenuItem?.title = String(localized: "Repeat (\(hold)+R)")
+    pauseMenuItem?.title = String(localized: "Pause (\(hold)+P)")
+    stopMenuItem?.title = String(localized: "Stop (\(hold)+Esc)")
   }
 
   @objc private func toggleMeetingRecording() {
@@ -601,16 +601,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func startMeetingRecording() {
     let alert = NSAlert()
-    alert.messageText = "Record this meeting?"
-    alert.informativeText = "Aven stores an on-device transcript without raw audio. Start only after informing everyone in the meeting."
-    alert.addButton(withTitle: "Start Recording")
-    alert.addButton(withTitle: "Cancel")
+    alert.messageText = String(localized: "Record this meeting?")
+    alert.informativeText = String(localized: "Aven stores an on-device transcript without raw audio. Start only after informing everyone in the meeting.")
+    alert.addButton(withTitle: String(localized: "Start Recording"))
+    alert.addButton(withTitle: String(localized: "Cancel"))
     guard alert.runModal() == .alertFirstButtonReturn else { return }
     guard let permissionGeneration = meetingStartGate.begin() else { return }
     meetingWarning = nil
     meetingMenuItem.isEnabled = true
-    meetingMenuItem.title = "Starting Meeting…"
-    meetingMenuItem.image = menuSymbol("xmark.circle", description: "Cancel meeting start")
+    meetingMenuItem.title = String(localized: "Starting Meeting…")
+    meetingMenuItem.image = menuSymbol("xmark.circle", description: String(localized: "Cancel meeting start"))
     permissionController.prepareForMeeting { [weak self] permissionResult in
       guard let self else { return }
       guard self.meetingStartGate.accept(permissionGeneration) else { return }
@@ -646,8 +646,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       return
     }
     meetingMenuItem.isEnabled = false
-    meetingMenuItem.title = "Stopping Meeting…"
-    meetingMenuItem.image = menuSymbol("hourglass", description: "Stopping meeting recording")
+    meetingMenuItem.title = String(localized: "Stopping Meeting…")
+    meetingMenuItem.image = menuSymbol("hourglass", description: String(localized: "Stopping meeting recording"))
     meetingRecorder.stop { [weak self] transcriptURL in
       guard let self else { return }
       if let transcriptURL {
@@ -661,27 +661,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func updateMeetingMenu() {
     if meetingStartGate.isWaitingForPermission {
-      meetingMenuItem?.title = "Cancel Meeting Start"
-      meetingMenuItem?.image = menuSymbol("xmark.circle", description: "Cancel meeting start")
+      meetingMenuItem?.title = String(localized: "Cancel Meeting Start")
+      meetingMenuItem?.image = menuSymbol("xmark.circle", description: String(localized: "Cancel meeting start"))
       meetingMenuItem?.isEnabled = true
       return
     }
     switch meetingRecorder.state {
     case .idle:
-      meetingMenuItem?.title = "Record Meeting…"
-      meetingMenuItem?.image = menuSymbol("record.circle", description: "Record meeting")
+      meetingMenuItem?.title = String(localized: "Record Meeting…")
+      meetingMenuItem?.image = menuSymbol("record.circle", description: String(localized: "Record meeting"))
       meetingMenuItem?.isEnabled = true
     case .starting:
-      meetingMenuItem?.title = "Cancel Meeting Start"
-      meetingMenuItem?.image = menuSymbol("xmark.circle", description: "Cancel meeting start")
+      meetingMenuItem?.title = String(localized: "Cancel Meeting Start")
+      meetingMenuItem?.image = menuSymbol("xmark.circle", description: String(localized: "Cancel meeting start"))
       meetingMenuItem?.isEnabled = true
     case .recording:
-      meetingMenuItem?.title = "Stop Meeting Recording"
-      meetingMenuItem?.image = menuSymbol("stop.circle.fill", description: "Stop meeting recording")
+      meetingMenuItem?.title = String(localized: "Stop Meeting Recording")
+      meetingMenuItem?.image = menuSymbol("stop.circle.fill", description: String(localized: "Stop meeting recording"))
       meetingMenuItem?.isEnabled = true
     case .stopping:
-      meetingMenuItem?.title = "Stopping Meeting…"
-      meetingMenuItem?.image = menuSymbol("hourglass", description: "Stopping meeting recording")
+      meetingMenuItem?.title = String(localized: "Stopping Meeting…")
+      meetingMenuItem?.image = menuSymbol("hourglass", description: String(localized: "Stopping meeting recording"))
       meetingMenuItem?.isEnabled = false
     }
   }
@@ -729,7 +729,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     menu.addItem(.separator())
     let privacy = NSMenuItem(
-      title: "Data Privacy…",
+      title: String(localized: "Data Privacy…"),
       action: #selector(showDataPrivacy),
       keyEquivalent: ""
     )
@@ -772,8 +772,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   @objc private func showDataPrivacy() {
     let alert = NSAlert()
-    alert.messageText = "Data sent through Codex"
-    alert.informativeText = "Only while Send to OpenAI is on, a request may include its transcript, conversation context, selected capture, relevant files, calendar results, and results returned by credential-backed tools. Turn the permission off to stop active work and prevent further sending. Credentials themselves remain in the app-scoped Keychain and are never placed in prompts."
+    alert.messageText = String(localized: "Data sent through Codex")
+    alert.informativeText = String(localized: "Only while Send to OpenAI is on, a request may include its transcript, conversation context, selected capture, relevant files, calendar results, and results returned by credential-backed tools. Turn the permission off to stop active work and prevent further sending. Credentials themselves remain in the app-scoped Keychain and are never placed in prompts.")
     alert.runModal()
   }
 
@@ -820,10 +820,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private func requestAIForwardingConsentIfNeeded() -> Bool {
     guard !permissionController.snapshot(.aiForwarding).enabled else { return true }
     let alert = NSAlert()
-    alert.messageText = "Send requests to OpenAI?"
-    alert.informativeText = "Voice transcripts, selected screen captures, conversation context, relevant files, calendar results, and results from credential-backed tools may be sent to OpenAI through Codex. You can turn this off at any time."
-    alert.addButton(withTitle: "Allow")
-    alert.addButton(withTitle: "Cancel")
+    alert.messageText = String(localized: "Send requests to OpenAI?")
+    alert.informativeText = String(localized: "Voice transcripts, selected screen captures, conversation context, relevant files, calendar results, and results from credential-backed tools may be sent to OpenAI through Codex. You can turn this off at any time.")
+    alert.addButton(withTitle: String(localized: "Allow"))
+    alert.addButton(withTitle: String(localized: "Cancel"))
     guard alert.runModal() == .alertFirstButtonReturn else { return false }
     permissionController.acceptAIForwarding()
     codexClient.prewarmRouting()
@@ -1311,7 +1311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       self.performanceTracker.finish(.response)
       self.refreshTimingMenu()
       self.workerCount = 0
-      self.workersMetricItem?.title = "Workers 0"
+      self.workersMetricItem?.title = String(localized: "Workers 0")
       self.activatePendingCodexClientWhenIdle()
       self.refreshWarnings()
       switch result {
@@ -1727,9 +1727,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private func rebuildSourcesMenu() {
     let menu = NSMenu()
     let values = codexClient.sources()
-    sourcesMenuItem?.title = "Sources (\(values.count))"
+    sourcesMenuItem?.title = String(localized: "Sources (\(values.count))")
     if values.isEmpty {
-      let empty = NSMenuItem(title: "None", action: nil, keyEquivalent: "")
+      let empty = NSMenuItem(title: String(localized: "None"), action: nil, keyEquivalent: "")
       empty.isEnabled = false
       menu.addItem(empty)
     } else {
@@ -1763,7 +1763,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let url = URL(fileURLWithPath: path).standardizedFileURL
     guard FileManager.default.fileExists(atPath: url.path) else { return }
     lastResultURL = url
-    resultMenuItem?.title = "Show Result: \(url.lastPathComponent)"
+    resultMenuItem?.title = String(localized: "Show Result: \(url.lastPathComponent)")
     resultMenuItem?.toolTip = url.path
     resultMenuItem?.isEnabled = true
   }
@@ -1779,10 +1779,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     let alert = NSAlert()
     alert.alertStyle = .informational
-    alert.messageText = "Open in diagrams.net?"
-    alert.informativeText = "\(request.fileURL.lastPathComponent) will be loaded into the third-party browser editor."
-    alert.addButton(withTitle: "Open")
-    alert.addButton(withTitle: "Cancel")
+    alert.messageText = String(localized: "Open in diagrams.net?")
+    alert.informativeText = String(localized: "\(request.fileURL.lastPathComponent) will be loaded into the third-party browser editor.")
+    alert.addButton(withTitle: String(localized: "Open"))
+    alert.addButton(withTitle: String(localized: "Cancel"))
     guard alert.runModal() == .alertFirstButtonReturn else { return }
     guard NSWorkspace.shared.open(request.editorURL) else {
       fail("The diagram could not be opened in the browser.")
@@ -1867,8 +1867,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
           DispatchQueue.main.async {
             if !tasksDeleted {
               let alert = NSAlert()
-              alert.messageText = "Local assistant data was deleted"
-              alert.informativeText = "Some Codex task history could not be removed because Codex was unavailable."
+              alert.messageText = String(localized: "Local assistant data was deleted")
+              alert.informativeText = String(localized: "Some Codex task history could not be removed because Codex was unavailable.")
               alert.runModal()
             }
             NSApp.terminate(nil)
@@ -1883,7 +1883,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       }
       return
     }
-    deleteDataMenuItem.title = "Confirm Delete Assistant Data"
+    deleteDataMenuItem.title = String(localized: "Confirm Delete Assistant Data")
     deleteConfirmationTimer?.invalidate()
     deleteConfirmationTimer = Timer.scheduledTimer(
       timeInterval: 10,
@@ -1897,7 +1897,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   @objc private func resetDeleteConfirmation() {
     deleteConfirmationTimer?.invalidate()
     deleteConfirmationTimer = nil
-    deleteDataMenuItem?.title = "Delete Assistant Data…"
+    deleteDataMenuItem?.title = String(localized: "Delete Assistant Data…")
   }
 
   @objc private func quit() {
@@ -1915,10 +1915,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     statusMenuItem?.title = state.statusText
     statusMenuItem?.isHidden = !state.showsStatusInMenu
     if contextMaintenanceInProgress {
-      backgroundStatusMenuItem?.title = "Compacting…"
+      backgroundStatusMenuItem?.title = String(localized: "Compacting…")
       backgroundStatusMenuItem?.isHidden = state == .compacting
     } else if codexMaintenanceInProgress {
-      backgroundStatusMenuItem?.title = "Updating Codex…"
+      backgroundStatusMenuItem?.title = String(localized: "Updating Codex…")
       backgroundStatusMenuItem?.isHidden = false
     } else {
       backgroundStatusMenuItem?.isHidden = true
@@ -1926,25 +1926,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     refreshStatusHeaderVisibility()
     let hold = shortcutStore.selectedPreset.displayName
     listenMenuItem?.title = switch state {
-    case .listening: codexClient.isRunning ? "Steering…" : "Stop (\(hold))"
-    case .routing, .thinking, .working: "Steer (\(hold))"
-    case .compacting: "Listen (\(hold))"
-    case .transcribing: "Transcribing…"
-    case .speaking: "Stop"
-    case .paused: "Stop"
-    case .idle, .failed: "Listen (\(hold))"
+    case .listening: codexClient.isRunning ? String(localized: "Steering…") : String(localized: "Stop (\(hold))")
+    case .routing, .thinking, .working: String(localized: "Steer (\(hold))")
+    case .compacting: String(localized: "Listen (\(hold))")
+    case .transcribing: String(localized: "Transcribing…")
+    case .speaking: String(localized: "Stop")
+    case .paused: String(localized: "Stop")
+    case .idle, .failed: String(localized: "Listen (\(hold))")
     }
     listenMenuItem?.image = menuSymbol(
       state == .listening ? "stop.circle" : "mic",
-      description: state == .listening ? "Stop listening" : "Listen"
+      description: state == .listening ? String(localized: "Stop listening") : String(localized: "Listen")
     )
-    repeatMenuItem?.title = "Repeat (\(hold)+R)"
-    pauseMenuItem?.title = state == .paused ? "Resume (\(hold)+P)" : "Pause (\(hold)+P)"
+    repeatMenuItem?.title = String(localized: "Repeat (\(hold)+R)")
+    pauseMenuItem?.title = state == .paused ? String(localized: "Resume (\(hold)+P)") : String(localized: "Pause (\(hold)+P)")
     pauseMenuItem?.image = menuSymbol(
-      state == .paused ? "play" : "pause",
+      state == .paused ? String(localized: "play") : String(localized: "pause"),
       description: state == .paused ? "Resume speech" : "Pause speech"
     )
-    stopMenuItem?.title = "Stop (\(hold)+Esc)"
+    stopMenuItem?.title = String(localized: "Stop (\(hold)+Esc)")
     pauseMenuItem?.isEnabled = state == .speaking || state == .paused
     stopMenuItem?.isEnabled =
       state == .listening || state == .transcribing || state == .routing || state == .thinking
@@ -1970,7 +1970,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       state = .thinking
     case .workers(let count):
       workerCount = count
-      workersMetricItem?.title = "Workers \(count)"
+      workersMetricItem?.title = String(localized: "Workers \(count)")
       return
     case .searching, .working, .update:
       state = .working(progress.statusText)
@@ -1982,7 +1982,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
 
   func menuWillOpen(_ menu: NSMenu) {
-    voiceSettingsMenuItem?.title = "Voice · \(SystemSpeechLanguage.menuLabel)"
+    voiceSettingsMenuItem?.title = String(localized: "Voice · \(SystemSpeechLanguage.menuLabel)")
     updateMeetingMenu()
     refreshPermissionMenu()
     rebuildSourcesMenu()
@@ -2003,7 +2003,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     warningDetailItems.forEach { parentMenu?.removeItem($0) }
     warningDetailItems.removeAll(keepingCapacity: true)
     warningsMenuItem?.isHidden = warnings.isEmpty
-    warningsMenuItem?.title = warnings.count == 1 ? "Warning" : "Warnings · \(warnings.count)"
+    warningsMenuItem?.title = warnings.count == 1 ? String(localized: "Warning") : String(localized: "Warnings · \(warnings.count)")
     statusIconAnimator?.update(
       state: state,
       hasWarning: hasVisibleWarnings,
@@ -2095,7 +2095,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
           self.weeklyUsageItem?.title = snapshot.weeklyUsageLabel
         }
         self.codexVersionItem?.title = CodexMaintenance.displayVersion()
-        self.openChatMenuItem?.title = "Open Chat"
+        self.openChatMenuItem?.title = String(localized: "Open Chat")
         self.openChatMenuItem?.isEnabled = !(self.codexClient.threadID?.isEmpty ?? true)
       }
     }

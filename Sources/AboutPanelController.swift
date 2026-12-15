@@ -3,10 +3,10 @@ import AppKit
 @MainActor
 final class AboutPanelController: NSWindowController {
   private static let messages = [
-    "Hold a key. Say the thing. Aven handles the paperwork.",
-    "Quiet when idle. Useful when summoned. A rare software achievement.",
-    "A voice assistant with a healthy respect for your focus.",
-    "The shortest path from thought to finished work should not be another window.",
+    String(localized: "Hold a key. Say the thing. Aven handles the paperwork."),
+    String(localized: "Quiet when idle. Useful when summoned. A rare software achievement."),
+    String(localized: "A voice assistant with a healthy respect for your focus."),
+    String(localized: "The shortest path from thought to finished work should not be another window."),
   ]
 
   convenience init() {
@@ -16,7 +16,7 @@ final class AboutPanelController: NSWindowController {
       backing: .buffered,
       defer: false
     )
-    window.title = "About Aven"
+    window.title = String(localized: "About Aven")
     window.isReleasedWhenClosed = false
     window.center()
     self.init(window: window)
@@ -41,7 +41,7 @@ final class AboutPanelController: NSWindowController {
 
     let name = label("Aven", size: 26, weight: .semibold, color: .labelColor)
     let tagline = label(
-      "Personal preview · Voice assistant for Mac",
+      String(localized: "Personal preview · Voice assistant for Mac"),
       size: 13,
       weight: .regular,
       color: .secondaryLabelColor
@@ -50,7 +50,7 @@ final class AboutPanelController: NSWindowController {
       ?? ""
     let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
     let versionLabel = label(
-      "Version \(version) · Build \(build)",
+      String(localized: "Version \(version) · Build \(build)"),
       size: 11,
       weight: .regular,
       color: .tertiaryLabelColor
@@ -94,12 +94,12 @@ final class AboutPanelController: NSWindowController {
     messageBox.contentView = messageContent
     messageBox.translatesAutoresizingMaskIntoConstraints = false
 
-    let supportTitle = label("Support & project", size: 13, weight: .semibold, color: .labelColor)
-    let installation = linkButton("Installation options", url: "https://yunabraska.github.io/Aven/install.html")
-    let privacy = linkButton("Privacy policy", url: "https://yunabraska.github.io/Aven/privacy.html")
+    let supportTitle = label(String(localized: "Support & project"), size: 13, weight: .semibold, color: .labelColor)
+    let installation = linkButton(String(localized: "Installation options"), url: "https://yunabraska.github.io/Aven/install.html")
+    let privacy = linkButton(String(localized: "Privacy policy"), url: "https://yunabraska.github.io/Aven/privacy.html")
     let repository = linkButton("GitHub", url: "https://github.com/YunaBraska/Aven")
-    let issue = linkButton("Report an issue", url: "https://github.com/YunaBraska/Aven/issues/new")
-    let license = linkButton("MIT License", url: "https://github.com/YunaBraska/Aven/blob/main/LICENSE")
+    let issue = linkButton(String(localized: "Report an issue"), url: "https://github.com/YunaBraska/Aven/issues/new")
+    let license = linkButton(String(localized: "MIT License"), url: "https://github.com/YunaBraska/Aven/blob/main/LICENSE")
     let sponsor = linkButton("GitHub Sponsors", url: "https://github.com/sponsors/YunaBraska")
     let buttons = NSStackView(views: [
       NSStackView(views: [installation, privacy]),
@@ -112,7 +112,7 @@ final class AboutPanelController: NSWindowController {
     buttons.translatesAutoresizingMaskIntoConstraints = false
 
     let author = label(
-      "Made with care by Yuna Morgenstern.",
+      String(localized: "Made with care by Yuna Morgenstern."),
       size: 11,
       weight: .regular,
       color: .secondaryLabelColor
