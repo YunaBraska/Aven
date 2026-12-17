@@ -84,7 +84,7 @@ if [ "$signing_identity" = '-' ]; then
 else
     /usr/bin/codesign \
         --force \
-        --sign "$signing_identity" \
+        ${MACOS_SIGNING_KEYCHAIN:+--keychain "$MACOS_SIGNING_KEYCHAIN"} --sign "$signing_identity" \
         --timestamp \
         --options runtime \
         --entitlements "$project_dir/Resources/Aven.entitlements" \

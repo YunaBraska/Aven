@@ -42,7 +42,7 @@ trap '/bin/rm -R "$dmg_stage"' EXIT HUP INT TERM
 if [ -n "$notary_profile" ]; then
     /usr/bin/xcrun notarytool submit \
         "$dmg_path" \
-        --keychain-profile "$notary_profile" \
+        ${MACOS_SIGNING_KEYCHAIN:+--keychain "$MACOS_SIGNING_KEYCHAIN"} --keychain-profile "$notary_profile" \
         --wait \
         --timeout 90m
     /usr/bin/xcrun stapler staple "$dmg_path"
