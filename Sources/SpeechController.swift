@@ -139,9 +139,11 @@ final class SpeechController {
     self.request = request
 
     let inputNode = audioEngine.inputNode
-    let format = inputNode.outputFormat(forBus: 0)
-    inputNode.installTap(onBus: 0, bufferSize: 1_024, format: format) { buffer, _ in
-      request.append(buffer)
+    do {
+      try installTap(on: inputNode, request: request)
+    } catch {
+      finish(error: .recordingFailed(error.localizedDescription))
+      return
     }
 
     task = recognizer.recognitionTask(with: request) { [weak self] result, error in
@@ -168,6 +170,21 @@ final class SpeechController {
     } catch {
       inputNode.removeTap(onBus: 0)
       finish(error: .recordingFailed(error.localizedDescription))
+    }
+  }
+
+  private func installTap(on inputNode: AVAudioInputNode, request: SFSpeechAudioBufferRecognitionRequest) throws {
+    let format = inputNode.outputFormat(forBus: 0)
+    #if compiler(>=6.4)
+    guard #unavailable(macOS 27) else {
+      try inputNode.installAudioTap(onBus: 0, bufferSize: 1_024, format: format) { buffer, _ in
+        request.append(AVAudioPCMBuffer(copying: buffer))
+      }
+      return
+    }
+    #endif
+    inputNode.installTap(onBus: 0, bufferSize: 1_024, format: format) { buffer, _ in
+      request.append(buffer)
     }
   }
 
